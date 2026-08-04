@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Data files (generated at runtime)
+activosFijos.xlsx
+activosFijos.txt
+codigos_productos.xlsx
+familias.txt
+
+# OS files
+nul
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# AI agent config
+AGENTS.md
+
+iniciar.bat

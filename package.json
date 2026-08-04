@@ -1,0 +1,28 @@
+{
+  "name": "generador-codigos",
+  "version": "1.0.0",
+  "description": "Generador de códigos de productos",
+  "main": "servidor.js",
+  "bin": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js",
+    "build": "pkg . --targets node18-win-x64 --output dist/generador-codigos.exe"
+  },
+  "pkg": {
+    "assets": [
+      "familias.txt",
+      "index.html"
+    ],
+    "outputPath": "dist"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

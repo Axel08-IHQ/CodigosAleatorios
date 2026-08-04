@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Códigos de Productos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Generador de Códigos</h1>
+            <p class="subtitle">Familia + Código aleatorio (9 caracteres)</p>
+
+            <div class="form-group">
+                <label>Familia</label>
+                <div class="familia-row">
+                    <div class="form-group">
+                        <input type="text" id="familiaMostrada" placeholder="Selecciona una familia" readonly onclick="abrirModalFamilia()">
+                    </div>
+                    <button class="btn btn-warning" onclick="abrirModalFamilia()">Seleccionar</button>
+                </div>
+                <input type="hidden" id="familia">
+            </div>
+
+            <div class="form-group">
+                <label for="producto">Nombre del Producto * (uno por línea)</label>
+                <textarea id="producto" placeholder="Ej: Galletas X&#10;Chocolate&#10;Galletas Y" rows="4" required></textarea>
+            </div>
+
+            <div class="alert" id="alert"></div>
+            <div class="alert-info" id="alertInfo"></div>
+
+            <button class="btn btn-primary" id="btnGenerar" onclick="generarCodigo()" disabled>Generar Código</button>
+
+            <div class="code-preview" id="preview" style="display: none;">
+                <h3>CÓDIGO GENERADO</h3>
+                <div class="code-display" id="codigoGenerado"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="history-header">
+                <h2>Historial de Códigos</h2>
+                <div class="stats" id="stats">Total: 0 códigos</div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="buscador" placeholder="Buscar producto..." oninput="buscarProductos()">
+            </div>
+
+            <div class="loading" id="loading">Cargando códigos...</div>
+
+            <div class="history-list" id="historyList" style="display: none;">
+                <table id="tablaHistorial">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Familia</th>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Fecha/Hora</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historialBody">
+                    </tbody>
+                </table>
+                <div class="empty-message" id="emptyMessage">
+                    No hay códigos generados aún
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalFamilia">
+        <div class="modal">
+            <button class="modal-close" onclick="cerrarModalFamilia()">&times;</button>
+            <h3>Seleccionar Familia</h3>
+            
+            <div class="familia-seleccionada" id="familiaActual">
+                No hay familia seleccionada
+            </div>
+
+            <div id="listaFamilias"></div>
+            
+            <div class="add-familia-form">
+                <input type="text" id="nuevaFamiliaCodigo" placeholder="Código (ej: ALIM)" maxlength="6">
+                <input type="text" id="nuevaFamiliaNombre" placeholder="Nombre (ej: Alimentos)">
+                <button class="btn btn-secondary" onclick="agregarFamilia()">Agregar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content" id="notificationContent"></div>
+        <div class="notification-buttons" id="notificationButtons"></div>
+    </div>
+
+    <div class="custom-modal-overlay" id="modalRepetidoMismaFamilia">
+        <div class="custom-modal modal-rojo">
+            <div class="custom-modal-header">
+                <h3>Producto Repetido</h3>
+                <button class="custom-modal-close" onclick="cerrarModalRepetido()">&times;</button>
+            </div>
+            <div class="custom-modal-body">
+                <p id="mensajeRepetidoMismaFamilia"></p>
+                <div class="custom-modal-info" id="infoRepetidoMismaFamilia"></div>
+            </div>
+            <div class="custom-modal-footer">
+                <button class="btn btn-ok" onclick="cerrarModalRepetido()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal-overlay" id="modalRepetidoDiferenteFamilia">
+        <div class="custom-modal modal-azul">
+            <div class="custom-modal-header">
+                <h3>Existe en Otra Familia</h3>
+                <button class="custom-modal-close" onclick="cerrarModalDiferenteFamilia()">&times;</button>
+            </div>
+            <div class="custom-modal-body">
+                <p id="mensajeRepetidoDiferenteFamilia"></p>
+                <div class="custom-modal-info" id="infoRepetidoDiferenteFamilia"></div>
+            </div>
+            <div class="custom-modal-footer">
+                <button class="btn btn-cancelar" onclick="cerrarModalDiferenteFamilia()">Cancelar</button>
+                <button class="btn btn-continuar" onclick="confirmarDiferenteFamilia()">Agregar de todos modos</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
